@@ -79,6 +79,7 @@ export function UsersPage(): string {
 
 // 전역 함수로 노출
 (window as any).viewUserDetail = (userId: number) => {
+	window.router.navigate(`/users/${userId}`);
 	alert(
 		`사용자 ${userId} 상세보기\\n\\n3단계에서 동적 파라미터(/users/:id)가 구현되면\\n실제 상세 페이지로 이동할 수 있습니다!`,
 	);

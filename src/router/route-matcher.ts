@@ -1,6 +1,6 @@
 // 라우트 매칭 로직
 
-import { normalizePath } from "./url-parser";
+import { normalizePath, parseUrl } from "./url-parser";
 
 export interface Route {
 	path: string;
@@ -12,6 +12,8 @@ export interface MatchResult {
 	matched: boolean;
 	route?: Route;
 	exactMatch: boolean;
+	query?: Record<string, string | string[]>;
+	hash?: string;
 }
 
 /**
@@ -59,6 +61,42 @@ export class RouteMatcher {
 				matched: true,
 				route: exactMatch,
 				exactMatch: true,
+			};
+		}
+
+		const { pathname: path, hash } = parseUrl(pathname);
+		const segments = path.split("/").filter(Boolean);
+
+		const dynamicRoute = this.routes.find((route) => {
+			const routeSegments = route.path.split("/").filter(Boolean);
+			if (routeSegments.length !== segments.length) {
+				return false;
+			}
+
+			return routeSegments.every((segment, index) => {
+				if (segment.startsWith(":")) {
+					return true;
+				}
+				return segment === segments[index];
+			});
+		});
+
+		if (dynamicRoute) {
+			const routeSegments = dynamicRoute.path.split("/").filter(Boolean);
+			const params: MatchResult["query"] = {};
+
+			routeSegments.forEach((segment, index) => {
+				if (segment.startsWith(":")) {
+					params[segment.slice(1)] = segments[index];
+				}
+			});
+
+			return {
+				matched: true,
+				route: dynamicRoute,
+				exactMatch: false,
+				query: params,
+				hash,
 			};
 		}
 

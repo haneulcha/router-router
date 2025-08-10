@@ -199,4 +199,12 @@ router.navigate('user', { name: 'john' }); // ✗ 타입 에러
 
 **진행 상태:**
 - ✅ **1단계 완료**: 기본 URL 파싱 및 매칭 구현
-- 🎯 **2단계 준비**: History API 기반 네비게이션 구현 예정
+- ✅ **2단계 완료**: History API 기반 네비게이션 구현
+- 🎯 **3단계 준비**: Route 파라미터 추출 기능 구현 예정
+
+## 📋 추후 개선 사항 (TODO)
+
+### 2단계 보완 작업
+- [ ] **History state 정보 구조 설계**: 네비게이션 메타데이터(경로, 라우트명, 타임스탬프 등) 저장 방식 결정
+- [ ] **네비게이션 가드/이벤트 시스템**: beforeNavigate, afterNavigate 콜백 시스템 구현
+- [ ] **현재 라우트 상태 관리**: currentPath, previousPath 추적 및 getter 메서드 구현

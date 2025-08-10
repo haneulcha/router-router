@@ -5,6 +5,7 @@ import { ContactPage } from "./pages/ContactPage";
 import { HomePage } from "./pages/HomePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { PostsPage } from "./pages/PostsPage";
+import { UserDetailPage } from "./pages/UserDetailPage";
 import { UsersPage } from "./pages/UsersPage";
 import { RouteMatcher } from "./router/route-matcher";
 import { parseUrl } from "./router/url-parser";
@@ -25,6 +26,12 @@ class CustomRouter {
 
 		this.setupRoutes();
 		this.setupEventListeners();
+		this.initializeHistory();
+	}
+
+	private initializeHistory() {
+		const currentPath = window.location.pathname;
+		history.replaceState({ path: currentPath }, "", currentPath);
 	}
 
 	/**
@@ -35,6 +42,7 @@ class CustomRouter {
 			{ path: "/", component: HomePage, name: "home" },
 			{ path: "/about", component: AboutPage, name: "about" },
 			{ path: "/users", component: UsersPage, name: "users" },
+			{ path: "/users/:id", component: UserDetailPage, name: "user-detail" },
 			{ path: "/posts", component: PostsPage, name: "posts" },
 			{ path: "/contact", component: ContactPage, name: "contact" },
 		]);
@@ -173,7 +181,7 @@ document.addEventListener("DOMContentLoaded", () => {
 	router.handleCurrentLocation();
 
 	// 전역으로 라우터 노출 (디버깅 및 테스트용)
-	(window as any).router = router;
+	window.router = router;
 
 	console.log("🚀 커스텀 라우터 초기화 완료!");
 	console.log("등록된 라우트:", router.getRoutes());
