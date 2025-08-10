@@ -1,15 +1,15 @@
 // 라우터 관련 타입 정의
 
 export interface RouteConfig {
-  path: string;
-  component?: () => any;
-  children?: RouteConfig[];
+	path: string;
+	component?: () => any;
+	children?: RouteConfig[];
 }
 
 export interface NavigationEvent {
-  from: string;
-  to: string;
-  timestamp: number;
+	from: string;
+	to: string;
+	timestamp: number;
 }
 
 export type RouteParams = Record<string, string>;

@@ -1,14 +1,14 @@
 // 사용자 페이지 컴포넌트
 
 export function UsersPage(): string {
-  const users = [
-    { id: 1, name: '김철수', email: 'kim@example.com', role: 'Admin' },
-    { id: 2, name: '이영희', email: 'lee@example.com', role: 'User' },
-    { id: 3, name: '박민수', email: 'park@example.com', role: 'User' },
-    { id: 4, name: '정수진', email: 'jung@example.com', role: 'Editor' }
-  ];
+	const users = [
+		{ id: 1, name: "김철수", email: "kim@example.com", role: "Admin" },
+		{ id: 2, name: "이영희", email: "lee@example.com", role: "User" },
+		{ id: 3, name: "박민수", email: "park@example.com", role: "User" },
+		{ id: 4, name: "정수진", email: "jung@example.com", role: "Editor" },
+	];
 
-  return `
+	return `
     <div>
       <h2>👥 사용자 관리</h2>
       
@@ -28,14 +28,16 @@ export function UsersPage(): string {
               </tr>
             </thead>
             <tbody>
-              ${users.map(user => `
+              ${users
+								.map(
+									(user) => `
                 <tr>
                   <td style="padding: 0.75rem; border-bottom: 1px solid #dee2e6;">${user.id}</td>
                   <td style="padding: 0.75rem; border-bottom: 1px solid #dee2e6;">${user.name}</td>
                   <td style="padding: 0.75rem; border-bottom: 1px solid #dee2e6;">${user.email}</td>
                   <td style="padding: 0.75rem; border-bottom: 1px solid #dee2e6;">
-                    <span style="background: ${user.role === 'Admin' ? '#e3f2fd' : user.role === 'Editor' ? '#f3e5f5' : '#e8f5e8'}; 
-                                 color: ${user.role === 'Admin' ? '#1976d2' : user.role === 'Editor' ? '#7b1fa2' : '#388e3c'}; 
+                    <span style="background: ${user.role === "Admin" ? "#e3f2fd" : user.role === "Editor" ? "#f3e5f5" : "#e8f5e8"}; 
+                                 color: ${user.role === "Admin" ? "#1976d2" : user.role === "Editor" ? "#7b1fa2" : "#388e3c"}; 
                                  padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.875rem;">
                       ${user.role}
                     </span>
@@ -45,7 +47,9 @@ export function UsersPage(): string {
                             onclick="viewUserDetail(${user.id})">상세보기</button>
                   </td>
                 </tr>
-              `).join('')}
+              `,
+								)
+								.join("")}
             </tbody>
           </table>
         </div>
@@ -75,5 +79,7 @@ export function UsersPage(): string {
 
 // 전역 함수로 노출
 (window as any).viewUserDetail = (userId: number) => {
-  alert(`사용자 ${userId} 상세보기\\n\\n3단계에서 동적 파라미터(/users/:id)가 구현되면\\n실제 상세 페이지로 이동할 수 있습니다!`);
+	alert(
+		`사용자 ${userId} 상세보기\\n\\n3단계에서 동적 파라미터(/users/:id)가 구현되면\\n실제 상세 페이지로 이동할 수 있습니다!`,
+	);
 };

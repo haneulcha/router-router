@@ -1,7 +1,7 @@
 // 연락처 페이지 컴포넌트
 
 export function ContactPage(): string {
-  return `
+	return `
     <div>
       <h2>📞 연락처</h2>
       
@@ -93,20 +93,22 @@ export function ContactPage(): string {
 
 // 전역 함수로 노출
 (window as any).handleContactForm = (event: Event) => {
-  event.preventDefault();
-  
-  const form = event.target as HTMLFormElement;
-  const formData = new FormData(form);
-  
-  const data = {
-    name: formData.get('name'),
-    email: formData.get('email'),
-    subject: formData.get('subject'),
-    message: formData.get('message')
-  };
-  
-  // 실제로는 서버로 전송하겠지만, 데모에서는 알림으로 표시
-  alert(`메시지가 전송되었습니다! (데모)\n\n이름: ${data.name}\n이메일: ${data.email}\n제목: ${data.subject}\n\n실제 프로젝트에서는 서버로 전송됩니다.`);
-  
-  form.reset();
+	event.preventDefault();
+
+	const form = event.target as HTMLFormElement;
+	const formData = new FormData(form);
+
+	const data = {
+		name: formData.get("name"),
+		email: formData.get("email"),
+		subject: formData.get("subject"),
+		message: formData.get("message"),
+	};
+
+	// 실제로는 서버로 전송하겠지만, 데모에서는 알림으로 표시
+	alert(
+		`메시지가 전송되었습니다! (데모)\n\n이름: ${data.name}\n이메일: ${data.email}\n제목: ${data.subject}\n\n실제 프로젝트에서는 서버로 전송됩니다.`,
+	);
+
+	form.reset();
 };

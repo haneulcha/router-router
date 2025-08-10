@@ -1,7 +1,7 @@
 // 404 페이지 컴포넌트
 
 export function NotFoundPage(): string {
-  return `
+	return `
     <div class="not-found">
       <h2>404</h2>
       <h3>페이지를 찾을 수 없습니다</h3>
@@ -54,18 +54,18 @@ export function NotFoundPage(): string {
 
 // 전역 함수로 노출
 (window as any).goHome = () => {
-  if ((window as any).router?.navigate) {
-    (window as any).router.navigate('/');
-  } else {
-    window.location.href = '/';
-  }
+	if ((window as any).router?.navigate) {
+		(window as any).router.navigate("/");
+	} else {
+		window.location.href = "/";
+	}
 };
 
 (window as any).goBack = () => {
-  if (window.history.length > 1) {
-    window.history.back();
-  } else {
-    // 히스토리가 없으면 홈으로
-    (window as any).goHome();
-  }
+	if (window.history.length > 1) {
+		window.history.back();
+	} else {
+		// 히스토리가 없으면 홈으로
+		(window as any).goHome();
+	}
 };

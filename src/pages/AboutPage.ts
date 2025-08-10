@@ -1,7 +1,7 @@
 // 소개 페이지 컴포넌트
 
 export function AboutPage(): string {
-  return `
+	return `
     <div>
       <h2>📖 소개</h2>
       

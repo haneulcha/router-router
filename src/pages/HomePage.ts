@@ -1,7 +1,7 @@
 // 홈 페이지 컴포넌트
 
 export function HomePage(): string {
-  return `
+	return `
     <div>
       <h2>🏠 홈 페이지</h2>
       <div class="card">
@@ -40,10 +40,10 @@ export function HomePage(): string {
 
 // 전역 함수로 노출
 (window as any).testNavigation = (path: string) => {
-  // 라우터의 navigate 함수를 호출 (app.ts에서 정의됨)
-  if ((window as any).router?.navigate) {
-    (window as any).router.navigate(path);
-  } else {
-    alert('라우터가 아직 초기화되지 않았습니다.');
-  }
+	// 라우터의 navigate 함수를 호출 (app.ts에서 정의됨)
+	if ((window as any).router?.navigate) {
+		(window as any).router.navigate(path);
+	} else {
+		alert("라우터가 아직 초기화되지 않았습니다.");
+	}
 };
